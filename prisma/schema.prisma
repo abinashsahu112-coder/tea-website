@@ -1,0 +1,94 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("STUDENT") // "STUDENT" or "ADMIN"
+  createdAt DateTime @default(now())
+}
+
+model Admission {
+  id              String   @id @default(uuid())
+  fullName        String
+  gender          String
+  dob             String
+  mobile          String
+  whatsapp        String
+  email           String
+  address         String
+  city            String
+  state           String
+  qualification   String
+  collegeName     String
+  graduationYear  String
+  percentage      String
+  careerGap       String
+  currentStatus   String
+  preferredCourse String
+  whyJoin         String
+  status          String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  createdAt       DateTime @default(now())
+}
+
+model Registration {
+  id             String   @id @default(uuid())
+  studentName    String
+  mobile         String
+  email          String
+  course         String
+  registrationId String   @unique
+  paymentId      String
+  amount         Float
+  status         String   @default("PAID")
+  createdAt      DateTime @default(now())
+}
+
+model Mentor {
+  id                String   @id @default(uuid())
+  name              String
+  role              String
+  experience        String
+  currentCompany    String
+  previousCompanies String // Comma separated list, e.g. "TCS, Infosys, Cognizant"
+  image             String
+  linkedinUrl       String
+  createdAt         DateTime @default(now())
+}
+
+model Batch {
+  id             String   @id @default(uuid())
+  name           String
+  course         String   // "FULL_STACK" or "QA_AUTOMATION"
+  startDate      String
+  seatLimit      Int
+  seatsAvailable Int
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+}
+
+model Assignment {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  dueDate     String
+  course      String   // "FULL_STACK" or "QA_AUTOMATION"
+  createdAt   DateTime @default(now())
+}
+
+model ClassRecording {
+  id        String   @id @default(uuid())
+  title     String
+  url       String
+  date      String
+  course    String   // "FULL_STACK" or "QA_AUTOMATION"
+  createdAt DateTime @default(now())
+}
